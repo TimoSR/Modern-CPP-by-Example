@@ -12,8 +12,7 @@ int main() {
     long long yearly = yearlyRequestCount(120000LL);
     assert(yearly == 43800000LL);
 
-    string summary = numberSystemSummary();
-    assert(summary == "all-equal");
+    assert(areEquivalentNumberLiterals() == true);
 
     int decimalFromHex = parseAsDecimalFromHexLiteral();
     assert(decimalFromHex == 255);

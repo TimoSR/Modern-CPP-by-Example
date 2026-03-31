@@ -104,14 +104,86 @@ public:
     }
 };
 
-vector<string> libraryHardeningChecklist() {
-    vector<string> lines;
-    lines.push_back("Keep public API small and stable.");
-    lines.push_back("Hide low-level details behind adapters.");
-    lines.push_back("Version payload formats and behavior.");
-    lines.push_back("Ship tests as usage examples.");
-    lines.push_back("Document default profiles and extension points.");
-    return lines;
+bool startsWith(string value, string prefix) {
+    if (value.size() < prefix.size()) {
+        return false;
+    }
+    return value.substr(0, prefix.size()) == prefix;
+}
+
+bool isDigitsOnly(string value) {
+    if (value.empty()) {
+        return false;
+    }
+
+    for (char character : value) {
+        if (character < '0' || character > '9') {
+            return false;
+        }
+    }
+    return true;
+}
+
+int payloadLengthFromWireFrame(string wireFrame) {
+    string prefix = "pkt.v1|";
+    if (!startsWith(wireFrame, prefix)) {
+        return -1;
+    }
+
+    size_t lengthStart = prefix.size();
+    size_t lengthEnd = wireFrame.find("|", lengthStart);
+    if (lengthEnd == string::npos) {
+        return -1;
+    }
+
+    string payloadLengthText = wireFrame.substr(lengthStart, lengthEnd - lengthStart);
+    if (!isDigitsOnly(payloadLengthText)) {
+        return -1;
+    }
+
+    try {
+        return stoi(payloadLengthText);
+    } catch (...) {
+        return -1;
+    }
+}
+
+string payloadFromWireFrame(string wireFrame) {
+    string prefix = "pkt.v1|";
+    if (!startsWith(wireFrame, prefix)) {
+        return "";
+    }
+
+    size_t lengthStart = prefix.size();
+    size_t lengthEnd = wireFrame.find("|", lengthStart);
+    if (lengthEnd == string::npos) {
+        return "";
+    }
+
+    return wireFrame.substr(lengthEnd + 1);
+}
+
+bool isWireFrameWellFormed(string wireFrame) {
+    int declaredLength = payloadLengthFromWireFrame(wireFrame);
+    if (declaredLength < 0) {
+        return false;
+    }
+
+    string payload = payloadFromWireFrame(wireFrame);
+    return static_cast<int>(payload.size()) == declaredLength;
+}
+
+bool isPublishResultConsistent(PacketLibraryResult result) {
+    if (!result.isSuccess()) {
+        return false;
+    }
+    if (result.getLibraryVersion() != "1.0.0") {
+        return false;
+    }
+    if (result.getTransportId().empty()) {
+        return false;
+    }
+    return isWireFrameWellFormed(result.getWireFrame());
 }
 
 #ifdef RUN_DEMO
@@ -129,6 +201,9 @@ int main() {
     cout << "version: " << result.getLibraryVersion() << "\n";
     cout << "transport: " << result.getTransportId() << "\n";
     cout << "wire: " << result.getWireFrame() << "\n";
+    cout << "payload size: " << payloadLengthFromWireFrame(result.getWireFrame()) << "\n";
+    cout << "wire well formed: " << isWireFrameWellFormed(result.getWireFrame()) << "\n";
+    cout << "result consistent: " << isPublishResultConsistent(result) << "\n";
     return 0;
 }
 #endif

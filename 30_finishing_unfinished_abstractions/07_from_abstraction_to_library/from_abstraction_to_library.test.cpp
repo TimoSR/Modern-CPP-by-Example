@@ -1,6 +1,5 @@
 #include <cassert>
 #include <memory>
-#include <vector>
 
 using namespace std;
 
@@ -19,12 +18,15 @@ int main() {
         assert(result.getTransportId() == "in-memory");
         assert(result.getWireFrame().find("pkt.v1|") == 0);
         assert(transport->sentCount() == 1);
+        assert(payloadLengthFromWireFrame(result.getWireFrame()) == 13);
+        assert(payloadFromWireFrame(result.getWireFrame()) == "device=nora-1");
+        assert(isWireFrameWellFormed(result.getWireFrame()) == true);
+        assert(isPublishResultConsistent(result) == true);
     }
 
     {
-        vector<string> checklist = libraryHardeningChecklist();
-        assert(checklist.size() == 5);
-        assert(checklist[0] == "Keep public API small and stable.");
+        assert(payloadLengthFromWireFrame("invalid") == -1);
+        assert(isWireFrameWellFormed("pkt.v1|9|abc") == false);
     }
 
     return 0;

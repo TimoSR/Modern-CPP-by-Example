@@ -1,6 +1,4 @@
 #include <cassert>
-#include <vector>
-
 using namespace std;
 
 #include "preconfigured_parameter_profiles.cpp"
@@ -27,8 +25,16 @@ int main() {
     }
 
     {
-        vector<string> tips = profileNamingTips();
-        assert(tips.size() == 3);
+        assert(inferProfileName(buildSafeProfile()) == "safe");
+        assert(inferProfileName(buildFastProfile()) == "fast");
+        assert(inferProfileName(buildDebugProfile()) == "debug");
+        assert(inferProfileName(ExportOptions(true, false, 3, "csv")) == "custom");
+    }
+
+    {
+        assert(isInteractiveFriendly(buildSafeProfile()) == true);
+        assert(isInteractiveFriendly(buildFastProfile()) == false);
+        assert(isInteractiveFriendly(buildDebugProfile()) == true);
     }
 
     return 0;

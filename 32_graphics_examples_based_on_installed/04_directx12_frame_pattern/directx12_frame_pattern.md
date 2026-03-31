@@ -8,3 +8,7 @@ DirectX12 and Vulkan share similar explicit flow:
 - explicit queue submission and fences
 
 This makes frame behavior transparent and debuggable.
+
+This example now runs a stateful frame execution:
+- tracks present/render-target transitions explicitly
+- enforces command-list close/execute/signal/present order before success

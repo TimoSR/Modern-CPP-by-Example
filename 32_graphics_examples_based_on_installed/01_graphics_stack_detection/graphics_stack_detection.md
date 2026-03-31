@@ -10,3 +10,11 @@ Before writing rendering code:
 3. add missing build tools later
 
 This keeps learning momentum high.
+
+## What This Example Now Does
+
+- checks real command availability on your current machine (`vulkaninfo`, `cargo`, `cmake`, `ninja`)
+- checks Windows SDK presence from environment variables and common install path
+- prints detected capability flags and then a recommended graphics learning order
+
+Tests remain deterministic by using `detectGraphicsStackFromFlags(...)` with explicit input.

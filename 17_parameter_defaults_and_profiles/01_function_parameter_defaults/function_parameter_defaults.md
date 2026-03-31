@@ -8,6 +8,7 @@ Goal:
 - keep required business inputs explicit
 - hide optional knobs until needed
 - avoid `""`, `0`, `false`, or `nullptr` placeholders
+- compare `buildEmailMessage(...)` with `buildEmailMessageLegacyPlaceholderStyle(...)` to see how defaults remove fake call-site values
 
 ## InDepth: Default order
 

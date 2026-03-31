@@ -15,4 +15,5 @@ C:\Users\timot\code\2026\Codex-Test\LearningCPP\cpp_quickstart_cheatsheet
 
 ## Notes
 - postgres_mysql_patterns.md
+- Real DB I/O example: `..\03_cpp_database_calls_with_odbc\postgres_mysql_odbc_calls.cpp`
 

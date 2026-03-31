@@ -1,5 +1,4 @@
 #include <string>
-#include <vector>
 
 using namespace std;
 
@@ -54,12 +53,27 @@ string describeExportRun(string datasetName, ExportOptions options) {
            ", compress=" + (options.getCompressOutput() ? "yes" : "no");
 }
 
-vector<string> profileNamingTips() {
-    vector<string> lines;
-    lines.push_back("Use intent-based names: safe, fast, debug.");
-    lines.push_back("Avoid vague names: profile1, profile2.");
-    lines.push_back("Profiles should match observable behavior.");
-    return lines;
+string inferProfileName(ExportOptions options) {
+    if (options.getIncludeHeaders() && options.getCompressOutput() && options.getParallelWorkers() == 2 && options.getFormat() == "csv") {
+        return "safe";
+    }
+
+    if (!options.getIncludeHeaders() && !options.getCompressOutput() && options.getParallelWorkers() >= 8 && options.getFormat() == "binary") {
+        return "fast";
+    }
+
+    if (options.getIncludeHeaders() && !options.getCompressOutput() && options.getParallelWorkers() == 1 && options.getFormat() == "json") {
+        return "debug";
+    }
+
+    return "custom";
+}
+
+bool isInteractiveFriendly(ExportOptions options) {
+    bool avoidsBinaryOnly = options.getFormat() != "binary";
+    bool includesReadableHeaders = options.getIncludeHeaders();
+    bool boundedWorkers = options.getParallelWorkers() <= 4;
+    return avoidsBinaryOnly && includesReadableHeaders && boundedWorkers;
 }
 
 #ifdef RUN_DEMO
@@ -68,12 +82,18 @@ vector<string> profileNamingTips() {
 int main() {
     cout << "[safe profile]\n";
     cout << describeExportRun("orders_2026", buildSafeProfile()) << "\n\n";
+    cout << "inferred name: " << inferProfileName(buildSafeProfile()) << "\n";
+    cout << "interactive friendly: " << isInteractiveFriendly(buildSafeProfile()) << "\n\n";
 
     cout << "[fast profile]\n";
     cout << describeExportRun("orders_2026", buildFastProfile()) << "\n\n";
+    cout << "inferred name: " << inferProfileName(buildFastProfile()) << "\n";
+    cout << "interactive friendly: " << isInteractiveFriendly(buildFastProfile()) << "\n\n";
 
     cout << "[debug profile]\n";
     cout << describeExportRun("orders_2026", buildDebugProfile()) << "\n";
+    cout << "inferred name: " << inferProfileName(buildDebugProfile()) << "\n";
+    cout << "interactive friendly: " << isInteractiveFriendly(buildDebugProfile()) << "\n";
     return 0;
 }
 #endif

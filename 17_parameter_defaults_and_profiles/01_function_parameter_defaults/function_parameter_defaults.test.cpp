@@ -1,6 +1,4 @@
 #include <cassert>
-#include <vector>
-
 using namespace std;
 
 #include "function_parameter_defaults.cpp"
@@ -21,8 +19,15 @@ int main() {
     }
 
     {
-        vector<string> lines = badLegacyCallPatternExample();
-        assert(lines.size() == 3);
+        EmailMessage legacy = buildEmailMessageLegacyPlaceholderStyle("mira@example.com", "Legacy");
+        assert(legacy.getFrom().empty() == true);
+        assert(legacy.getRetryCount() == 0);
+        assert(usesPlaceholderValues(legacy) == true);
+    }
+
+    {
+        EmailMessage standard = buildEmailMessage("nora@example.com", "Welcome");
+        assert(usesPlaceholderValues(standard) == false);
     }
 
     return 0;

@@ -70,8 +70,21 @@ bool tryInitializeWinrtApartment() {
 #endif
 }
 
-string practicalThinkingRule() {
-    return "Use Win32 for low-level control and WinRT for runtime-projected capabilities when it improves clarity.";
+bool canUseWinrtInCurrentProcess() {
+    return winrtRuntimeApisAvailable() && tryInitializeWinrtApartment();
+}
+
+string chooseWindowsApiLayer(bool needsLowLevelControl, bool needsRuntimeProjection) {
+    if (needsLowLevelControl && needsRuntimeProjection) {
+        return "hybrid";
+    }
+    if (needsLowLevelControl) {
+        return "win32";
+    }
+    if (needsRuntimeProjection) {
+        return "winrt";
+    }
+    return "win32";
 }
 
 #ifdef RUN_DEMO
@@ -82,7 +95,11 @@ int main() {
     cout << "current process id (Win32): " << currentProcessIdViaWin32() << "\n";
     cout << "WinRT runtime APIs available: " << winrtRuntimeApisAvailable() << "\n";
     cout << "RoInitialize check: " << tryInitializeWinrtApartment() << "\n";
-    cout << practicalThinkingRule() << "\n";
+    cout << "can use WinRT now: " << canUseWinrtInCurrentProcess() << "\n";
+    cout << "choose layer (low-level=true, projection=false): "
+         << chooseWindowsApiLayer(true, false) << "\n";
+    cout << "choose layer (low-level=true, projection=true): "
+         << chooseWindowsApiLayer(true, true) << "\n";
     return 0;
 }
 #endif

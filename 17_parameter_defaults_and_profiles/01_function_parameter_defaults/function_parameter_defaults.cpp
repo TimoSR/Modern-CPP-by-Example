@@ -1,5 +1,4 @@
 #include <string>
-#include <vector>
 
 using namespace std;
 
@@ -49,12 +48,13 @@ EmailMessage buildEmailMessage(
     return EmailMessage(from, to, subject, trackOpens, retryCount);
 }
 
-vector<string> badLegacyCallPatternExample() {
-    vector<string> lines;
-    lines.push_back("Legacy style often forced placeholders:");
-    lines.push_back("sendEmail(to, subject, \"\", false, 0);");
-    lines.push_back("Default parameters remove those fake values.");
-    return lines;
+EmailMessage buildEmailMessageLegacyPlaceholderStyle(string to, string subject) {
+    // Common legacy anti-pattern: meaningless placeholders at call-site.
+    return EmailMessage("", to, subject, false, 0);
+}
+
+bool usesPlaceholderValues(EmailMessage message) {
+    return message.getFrom().empty() || message.getRetryCount() == 0;
 }
 
 #ifdef RUN_DEMO
@@ -72,6 +72,11 @@ int main() {
     cout << "from: " << custom.getFrom() << "\n";
     cout << "trackOpens: " << custom.getTrackOpens() << "\n";
     cout << "retryCount: " << custom.getRetryCount() << "\n";
+
+    EmailMessage legacy = buildEmailMessageLegacyPlaceholderStyle("leo@example.com", "Legacy");
+    cout << "\n[Legacy placeholder call]\n";
+    cout << "from: '" << legacy.getFrom() << "'\n";
+    cout << "uses placeholder values: " << usesPlaceholderValues(legacy) << "\n";
     return 0;
 }
 #endif

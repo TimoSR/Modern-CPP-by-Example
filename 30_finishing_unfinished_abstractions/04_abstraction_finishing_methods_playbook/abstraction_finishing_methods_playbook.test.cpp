@@ -5,6 +5,15 @@ using namespace std;
 
 #include "abstraction_finishing_methods_playbook.cpp"
 
+bool containsName(vector<string> names, string expected) {
+    for (string name : names) {
+        if (name == expected) {
+            return true;
+        }
+    }
+    return false;
+}
+
 int main() {
     {
         vector<AbstractionMethod> methods = finishingMethods();
@@ -15,12 +24,16 @@ int main() {
     {
         vector<string> asyncPicks = recommendedMethodsFor("async");
         assert(asyncPicks.size() == 3);
-        assert(asyncPicks[0] == "Facade wrapper");
+        assert(containsName(asyncPicks, "Facade wrapper"));
+        assert(containsName(asyncPicks, "Profile defaults"));
+        assert(containsName(asyncPicks, "Error normalization"));
     }
 
     {
         vector<string> socketPicks = recommendedMethodsFor("sockets");
-        assert(socketPicks[0] == "Adapter boundary");
+        assert(containsName(socketPicks, "Adapter boundary"));
+        assert(containsName(socketPicks, "Error normalization"));
+        assert(containsName(socketPicks, "Lifecycle manager"));
     }
 
     return 0;

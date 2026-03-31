@@ -13,3 +13,4 @@ It usually happens when:
 2. expose extension points via interfaces (`ILibrarySerializer`, `ILibraryTransport`)
 3. version protocol/behavior (`pkt.v1`, `1.0.0`)
 4. keep implementation swappable behind facade
+5. validate output contracts (`payloadLengthFromWireFrame`, `isWireFrameWellFormed`, `isPublishResultConsistent`)

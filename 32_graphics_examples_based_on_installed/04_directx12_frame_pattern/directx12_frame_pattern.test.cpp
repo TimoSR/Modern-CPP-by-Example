@@ -12,5 +12,9 @@ int main() {
     assert(steps[3] == "resource_barrier_present_to_render_target");
     assert(steps[7] == "resource_barrier_render_target_to_present");
     assert(steps[11] == "present");
+
+    DirectX12FrameState state = runDirectX12Frame();
+    assert(state.getDrawCallCount() == 1);
+    assert(state.didPresent() == true);
     return 0;
 }

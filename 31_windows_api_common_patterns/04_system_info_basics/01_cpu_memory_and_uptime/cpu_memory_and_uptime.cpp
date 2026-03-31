@@ -1,4 +1,5 @@
 #include <string>
+#include <sysinfoapi.h>
 
 #ifdef _WIN32
 #define NOMINMAX
@@ -19,7 +20,7 @@ unsigned int logicalCpuCountWin32() {
 
 unsigned long long totalPhysicalMemoryMbWin32() {
 #ifdef _WIN32
-    MEMORYSTATUSEX status;
+    SYSTEM_INFO::MEMORYSTATUSEX status;
     status.dwLength = sizeof(MEMORYSTATUSEX);
     if (!GlobalMemoryStatusEx(&status)) {
         return 0;

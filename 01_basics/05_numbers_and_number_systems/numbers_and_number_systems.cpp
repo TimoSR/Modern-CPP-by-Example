@@ -12,17 +12,13 @@ long long yearlyRequestCount(long long dailyRequests) {
     return dailyRequests * 365LL;
 }
 
-string numberSystemSummary() {
+bool areEquivalentNumberLiterals() {
     int decimalValue = 42;
     int hexValue = 0x2A;
     int octalValue = 052;
     int binaryValue = 0b101010;
 
-    if (decimalValue == hexValue && hexValue == octalValue && octalValue == binaryValue) {
-        return "all-equal";
-    }
-
-    return "not-equal";
+    return decimalValue == hexValue && hexValue == octalValue && octalValue == binaryValue;
 }
 
 int parseAsDecimalFromHexLiteral() {
@@ -46,7 +42,7 @@ int main() {
     long long yearly = yearlyRequestCount(120000LL);
     cout << "Yearly requests: " << yearly << "\n";
 
-    cout << "Number systems: " << numberSystemSummary() << "\n";
+    cout << "Literal values equivalent: " << areEquivalentNumberLiterals() << "\n";
     cout << "0xFF in decimal: " << parseAsDecimalFromHexLiteral() << "\n";
     return 0;
 }

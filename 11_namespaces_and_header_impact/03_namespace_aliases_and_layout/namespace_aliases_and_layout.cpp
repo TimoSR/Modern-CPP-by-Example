@@ -23,13 +23,17 @@ string buildWelcomeSubject(string userName) {
     return templateBuilder.buildSubject(userName);
 }
 
-vector<string> recommendedNamespaceLayout() {
-    vector<string> lines;
-    lines.push_back("Top-level namespace per company/product.");
-    lines.push_back("Nested namespace per bounded context/module.");
-    lines.push_back("Use alias in source for deeply nested names.");
-    lines.push_back("Avoid alias in public headers unless very intentional.");
-    return lines;
+string buildWelcomeSubjectWithoutAlias(string userName) {
+    company::platform::notifications::EmailTemplate templateBuilder;
+    return templateBuilder.buildSubject(userName);
+}
+
+vector<string> buildWelcomeSubjectsBatch(vector<string> userNames) {
+    vector<string> subjects;
+    for (string userName : userNames) {
+        subjects.push_back(buildWelcomeSubject(userName));
+    }
+    return subjects;
 }
 
 #ifdef RUN_DEMO
@@ -37,11 +41,12 @@ vector<string> recommendedNamespaceLayout() {
 
 int main() {
     cout << "[namespace_aliases_and_layout]\n";
-    cout << buildWelcomeSubject("Nora") << "\n\n";
+    cout << "with alias: " << buildWelcomeSubject("Nora") << "\n";
+    cout << "without alias: " << buildWelcomeSubjectWithoutAlias("Nora") << "\n";
 
-    vector<string> lines = recommendedNamespaceLayout();
-    for (string line : lines) {
-        cout << "- " << line << "\n";
+    vector<string> subjects = buildWelcomeSubjectsBatch({"Nora", "Ava"});
+    for (string subject : subjects) {
+        cout << subject << "\n";
     }
     return 0;
 }

@@ -1,5 +1,4 @@
 #include <string>
-#include <vector>
 
 using namespace std;
 
@@ -16,17 +15,35 @@ namespace learning_headers {
     }
 }
 
-vector<string> headerNamespaceRules() {
-    vector<string> rules;
-    rules.push_back("Do not put using namespace std; in headers.");
-    rules.push_back("Put declarations inside project namespaces in headers.");
-    rules.push_back("In source files, local using declarations are less risky.");
-    rules.push_back("Headers are transitively included, so pollution spreads quickly.");
-    return rules;
+namespace analytics_headers {
+    int parse(string text) {
+        // Different semantic parse: count comma-separated tokens.
+        if (text.empty()) {
+            return 0;
+        }
+
+        int tokenCount = 1;
+        for (char character : text) {
+            if (character == ',') {
+                tokenCount += 1;
+            }
+        }
+        return tokenCount;
+    }
 }
 
 int parseWithGoodHeaderFunction(string text) {
     return learning_headers::parseTextLength(text);
+}
+
+int parseWithAnalyticsNamespace(string text) {
+    return analytics_headers::parse(text);
+}
+
+bool explicitNamespaceChangesBehavior(string text) {
+    int globalParseResult = parse(text);
+    int analyticsParseResult = parseWithAnalyticsNamespace(text);
+    return globalParseResult != analyticsParseResult;
 }
 
 #ifdef RUN_DEMO
@@ -36,11 +53,8 @@ int main() {
     cout << "[Header namespace impact]\n";
     cout << "bad header parse('abc'): " << parse("abc") << "\n";
     cout << "good header parseTextLength('abc'): " << parseWithGoodHeaderFunction("abc") << "\n\n";
-
-    vector<string> rules = headerNamespaceRules();
-    for (string rule : rules) {
-        cout << "- " << rule << "\n";
-    }
+    cout << "analytics parse('a,b,c'): " << parseWithAnalyticsNamespace("a,b,c") << "\n";
+    cout << "explicit namespace changes behavior: " << explicitNamespaceChangesBehavior("a,b,c") << "\n";
     return 0;
 }
 #endif

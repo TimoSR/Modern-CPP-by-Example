@@ -1,3 +1,5 @@
+#include <cstdlib>
+#include <filesystem>
 #include <map>
 #include <string>
 #include <vector>
@@ -44,6 +46,70 @@ GraphicsStackCapabilities detectGraphicsStackFromFlags(map<string, bool> command
     return GraphicsStackCapabilities(hasVulkanInfo, hasCargo, hasCmake, hasNinja, hasWindowsSdk);
 }
 
+bool commandExistsOnPath(string commandName) {
+#ifdef _WIN32
+    string command = "where /q " + commandName + " >nul 2>&1";
+#else
+    string command = "command -v " + commandName + " >/dev/null 2>&1";
+#endif
+    int exitCode = system(command.c_str());
+    return exitCode == 0;
+}
+
+string readEnvironmentVariable(string key) {
+#ifdef _WIN32
+    char* valueBuffer = nullptr;
+    size_t valueLength = 0;
+    errno_t result = _dupenv_s(&valueBuffer, &valueLength, key.c_str());
+    if (result != 0 || valueBuffer == nullptr) {
+        return "";
+    }
+
+    string value = valueBuffer;
+    free(valueBuffer);
+    return value;
+#else
+    const char* value = getenv(key.c_str());
+    if (value == nullptr) {
+        return "";
+    }
+    return string(value);
+#endif
+}
+
+bool detectWindowsSdkInstalled() {
+#ifdef _WIN32
+    string windowsSdkDir = readEnvironmentVariable("WindowsSdkDir");
+    if (windowsSdkDir.empty() == false) {
+        return true;
+    }
+
+    string windowsSdkVersion = readEnvironmentVariable("WindowsSDKVersion");
+    if (windowsSdkVersion.empty() == false) {
+        return true;
+    }
+
+    string programFilesX86 = readEnvironmentVariable("ProgramFiles(x86)");
+    if (programFilesX86.empty() == false) {
+        filesystem::path includePath = filesystem::path(programFilesX86) / "Windows Kits" / "10" / "Include";
+        if (filesystem::exists(includePath)) {
+            return true;
+        }
+    }
+#endif
+    return false;
+}
+
+map<string, bool> detectGraphicsToolPresenceOnCurrentMachine() {
+    map<string, bool> presence;
+    presence["vulkaninfo"] = commandExistsOnPath("vulkaninfo");
+    presence["cargo"] = commandExistsOnPath("cargo");
+    presence["cmake"] = commandExistsOnPath("cmake");
+    presence["ninja"] = commandExistsOnPath("ninja");
+    presence["windows_sdk"] = detectWindowsSdkInstalled();
+    return presence;
+}
+
 vector<string> recommendedLearningOrder(GraphicsStackCapabilities capabilities) {
     vector<string> order;
 
@@ -65,17 +131,17 @@ vector<string> recommendedLearningOrder(GraphicsStackCapabilities capabilities) 
 #include <iostream>
 
 int main() {
-    // Based on current machine checks seen in this workspace shell.
-    map<string, bool> presence;
-    presence["vulkaninfo"] = true;
-    presence["cargo"] = true;
-    presence["cmake"] = false;
-    presence["ninja"] = false;
-    presence["windows_sdk"] = true;
+    map<string, bool> presence = detectGraphicsToolPresenceOnCurrentMachine();
 
     GraphicsStackCapabilities capabilities = detectGraphicsStackFromFlags(presence);
     vector<string> order = recommendedLearningOrder(capabilities);
 
+    cout << "[Detected Tooling]\n";
+    for (pair<string, bool> item : presence) {
+        cout << item.first << ": " << (item.second ? "yes" : "no") << "\n";
+    }
+
+    cout << "\n";
     cout << "[Recommended Graphics Path]\n";
     for (string item : order) {
         cout << item << "\n";

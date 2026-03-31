@@ -8,6 +8,7 @@ Profiles solve this:
 - pick an intent (`safe`, `fast`, `debug`)
 - get predictable behavior
 - reduce invalid combinations
+- inferability matters: `inferProfileName(...)` should map options back to a clear intent name
 
 ## InDepth: Profile + override pattern
 

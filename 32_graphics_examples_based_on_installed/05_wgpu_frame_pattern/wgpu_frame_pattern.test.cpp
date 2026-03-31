@@ -12,5 +12,9 @@ int main() {
     assert(steps[2] == "begin_render_pass");
     assert(steps[7] == "queue_submit");
     assert(steps[8] == "surface_present");
+
+    WgpuFrameState state = runWgpuFrame();
+    assert(state.getDrawCallCount() == 1);
+    assert(state.didPresent() == true);
     return 0;
 }

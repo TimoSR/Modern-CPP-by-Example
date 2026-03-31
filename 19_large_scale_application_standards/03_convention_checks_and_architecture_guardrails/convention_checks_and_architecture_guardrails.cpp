@@ -1,4 +1,5 @@
 #include <string>
+#include <utility>
 #include <vector>
 
 using namespace std;
@@ -78,8 +79,18 @@ bool isAllowedDependency(string fromLayer, string toLayer) {
     return false;
 }
 
-string architectureRuleSummary() {
-    return "Keep dependency direction intentional: UI -> Application -> Domain, with infrastructure adapted at boundaries.";
+int architectureViolationCount(vector<pair<string, string>> dependencies) {
+    int violationCount = 0;
+    for (pair<string, string> dependency : dependencies) {
+        if (!isAllowedDependency(dependency.first, dependency.second)) {
+            violationCount += 1;
+        }
+    }
+    return violationCount;
+}
+
+bool hasArchitectureViolations(vector<pair<string, string>> dependencies) {
+    return architectureViolationCount(dependencies) > 0;
 }
 
 #ifdef RUN_DEMO
@@ -103,8 +114,11 @@ int main() {
     cout << "\n[dependency guardrails]\n";
     cout << "ui -> application: " << isAllowedDependency("ui", "application") << "\n";
     cout << "application -> infrastructure: " << isAllowedDependency("application", "infrastructure") << "\n";
-
-    cout << "\n" << architectureRuleSummary() << "\n";
+    vector<pair<string, string>> dependencies;
+    dependencies.push_back(make_pair("ui", "application"));
+    dependencies.push_back(make_pair("application", "domain"));
+    dependencies.push_back(make_pair("application", "infrastructure"));
+    cout << "violation count: " << architectureViolationCount(dependencies) << "\n";
     return 0;
 }
 #endif

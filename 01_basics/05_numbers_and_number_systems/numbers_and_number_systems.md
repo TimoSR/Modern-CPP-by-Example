@@ -17,6 +17,7 @@ double ratio = 0.75;
 ## Operations
 - Constant-time arithmetic for primitive numeric types.
 - Convert between text and numeric values when needed.
+- Validate literal equivalence directly (for example `areEquivalentNumberLiterals()` for decimal/hex/octal/binary forms).
 
 ## Complexity
 - Arithmetic operations: `O(1)`.

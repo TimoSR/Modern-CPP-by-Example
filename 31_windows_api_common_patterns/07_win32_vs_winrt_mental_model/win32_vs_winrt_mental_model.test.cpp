@@ -6,7 +6,9 @@ int main() {
     assert(currentProcessIdViaWin32() > 0);
     assert(winrtRuntimeApisAvailable() == true);
     assert(tryInitializeWinrtApartment() == true);
-    assert(practicalThinkingRule().find("Win32") != std::string::npos);
-    assert(practicalThinkingRule().find("WinRT") != std::string::npos);
+    assert(canUseWinrtInCurrentProcess() == true);
+    assert(chooseWindowsApiLayer(true, false) == "win32");
+    assert(chooseWindowsApiLayer(false, true) == "winrt");
+    assert(chooseWindowsApiLayer(true, true) == "hybrid");
     return 0;
 }

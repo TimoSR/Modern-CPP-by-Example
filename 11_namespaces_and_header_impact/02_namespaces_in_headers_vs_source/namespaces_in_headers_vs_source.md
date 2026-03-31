@@ -14,3 +14,4 @@ That can cause:
 
 - headers: always explicit namespaces and explicit `std::`
 - source files: limited local `using` is acceptable when scoped and clear
+- this example shows two real `parse` functions (`parse` and `analytics_headers::parse`) so explicit namespace qualification changes runtime behavior

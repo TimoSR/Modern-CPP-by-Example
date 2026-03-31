@@ -15,7 +15,7 @@ Core pattern:
 Use this when:
 - file paths or separators differ
 - OS APIs differ
-- build behavior differs by platform
+- default user directories differ
 
 Keep this clean by:
 - wrapping platform branches in small functions
@@ -27,4 +27,5 @@ Keep this clean by:
 - Keep platform branches thin and centralized; isolate OS specifics behind small wrapper functions.
 - Avoid sprinkling `#if` across business logic files. Route platform differences through one adapter layer.
 - Test one platform-agnostic path plus platform-specific paths separately where possible.
+- Prefer examples that do real platform work: resolve config root, normalize path separators, and select native headers.
 

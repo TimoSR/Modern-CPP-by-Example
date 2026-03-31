@@ -60,8 +60,18 @@ AudioGpuProbeResult runAudioGpuProbeWin32() {
     return result;
 }
 
-string practicalSelectionNote() {
-    return "Use hardware D3D11 when available, and keep WARP as fallback for unsupported environments.";
+bool hasAnyAudioOutputDevice(AudioGpuProbeResult probe) {
+    return probe.audioOutputDeviceCount > 0;
+}
+
+string chooseGraphicsBackend(AudioGpuProbeResult probe) {
+    if (probe.canCreateD3d11HardwareDevice) {
+        return "d3d11-hardware";
+    }
+    if (probe.canCreateD3d11WarpDevice) {
+        return "d3d11-warp";
+    }
+    return "no-d3d11-backend";
 }
 
 #ifdef RUN_DEMO
@@ -74,7 +84,8 @@ int main() {
     cout << "audio output devices (waveOut): " << probe.audioOutputDeviceCount << "\n";
     cout << "d3d11 hardware device creation: " << probe.canCreateD3d11HardwareDevice << "\n";
     cout << "d3d11 WARP device creation: " << probe.canCreateD3d11WarpDevice << "\n";
-    cout << practicalSelectionNote() << "\n";
+    cout << "has audio output device: " << hasAnyAudioOutputDevice(probe) << "\n";
+    cout << "recommended backend: " << chooseGraphicsBackend(probe) << "\n";
     return 0;
 }
 #endif

@@ -1,4 +1,5 @@
 #include <cassert>
+#include <utility>
 #include <vector>
 
 using namespace std;
@@ -21,6 +22,13 @@ int main() {
     assert(isAllowedDependency("ui", "application") == true);
     assert(isAllowedDependency("application", "domain") == true);
     assert(isAllowedDependency("application", "infrastructure") == false);
-    assert(architectureRuleSummary().find("UI") != string::npos);
+
+    vector<pair<string, string>> dependencies;
+    dependencies.push_back(make_pair("ui", "application"));
+    dependencies.push_back(make_pair("application", "domain"));
+    dependencies.push_back(make_pair("application", "infrastructure"));
+
+    assert(architectureViolationCount(dependencies) == 1);
+    assert(hasArchitectureViolations(dependencies) == true);
     return 0;
 }

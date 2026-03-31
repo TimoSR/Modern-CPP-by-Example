@@ -1,6 +1,4 @@
 #include <cassert>
-#include <vector>
-
 using namespace std;
 
 #include "namespaces_in_headers_vs_source.cpp"
@@ -8,9 +6,8 @@ using namespace std;
 int main() {
     assert(parse("abcd") == 4);
     assert(parseWithGoodHeaderFunction("hello") == 5);
-
-    vector<string> rules = headerNamespaceRules();
-    assert(rules.size() == 4);
-    assert(rules[0] == "Do not put using namespace std; in headers.");
+    assert(parseWithAnalyticsNamespace("a,b,c") == 3);
+    assert(explicitNamespaceChangesBehavior("a,b,c") == true);
+    assert(explicitNamespaceChangesBehavior("x") == false);
     return 0;
 }

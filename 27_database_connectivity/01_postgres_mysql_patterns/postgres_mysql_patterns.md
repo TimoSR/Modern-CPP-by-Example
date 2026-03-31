@@ -6,6 +6,7 @@ Covered:
 - connection string shape differences
 - parameterized SQL query shape
 - repository abstraction for testable business logic
+- for real C++ database calls, see `03_cpp_database_calls_with_odbc/postgres_mysql_odbc_calls.cpp`
 
 ## InDepths
 

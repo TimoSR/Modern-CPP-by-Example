@@ -7,9 +7,11 @@ using namespace std;
 
 int main() {
     assert(buildWelcomeSubject("Nora") == "Welcome Nora");
+    assert(buildWelcomeSubjectWithoutAlias("Nora") == "Welcome Nora");
 
-    vector<string> lines = recommendedNamespaceLayout();
-    assert(lines.size() == 4);
-    assert(lines[2] == "Use alias in source for deeply nested names.");
+    vector<string> subjects = buildWelcomeSubjectsBatch({"Nora", "Ava"});
+    assert(subjects.size() == 2);
+    assert(subjects[0] == "Welcome Nora");
+    assert(subjects[1] == "Welcome Ava");
     return 0;
 }
