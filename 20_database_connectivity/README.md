@@ -1,18 +1,16 @@
 # Folder: 20_database_connectivity
 
-All commands below are run from project root:
-C:\Users\timot\code\2026\Codex-Test\LearningCPP\cpp_quickstart_cheatsheet
+## Focus
+- Database connectivity.
+- Example-first learning with runnable code and tests.
 
-## Subfolders
+## Contents
 - 01_postgres_mysql_patterns
 - 02_containerized_integration
 
-## Run Entire Package
+## Quick Run
 ```powershell
 .\run_all_tests.ps1
+.\run_file.ps1 -File '20_database_connectivity\01_postgres_mysql_patterns\postgres_mysql_patterns.test.cpp' -Std c++17
 ```
 
-## Run Containerized DB Integration
-```powershell
-.\run_db_integration_checks.ps1
-```

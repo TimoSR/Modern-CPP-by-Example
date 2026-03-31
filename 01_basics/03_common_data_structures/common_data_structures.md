@@ -1,27 +1,39 @@
-# Pattern: Common Data Structures In C++
+# Common Data Structures in C++
 
-Most common practical containers:
+## Summary
+- Select containers by access pattern, ordering needs, and mutation behavior.
 
+## Syntax
 ```cpp
 vector<T>   // ordered dynamic list
-map<K, V>   // key-value lookup (sorted by key)
-set<T>      // unique sorted values
-queue<T>    // FIFO processing
+map<K, V>   // sorted key-value map
+set<T>      // sorted unique values
+queue<T>    // FIFO adapter
 ```
 
-Starter choice guide:
-- list of items: `vector`
-- dictionary/lookup table: `map`
-- unique values only: `set`
-- process in arrival order: `queue`
+## Operations
+- `vector`: append, index, iterate.
+- `map`/`set`: ordered lookup/insert/erase.
+- `queue`: push back, pop front, inspect front.
 
-Rule of thumb:
-- start with `vector` and `map` first
-- add `set/queue` when behavior clearly needs uniqueness or FIFO
+## Complexity
+- `vector` `push_back`: amortized `O(1)`.
+- `vector` random access: `O(1)`.
+- `vector` middle insert/erase: `O(N)`.
+- `map`/`set` search/insert/erase: `O(log N)`.
+- `queue` `push`/`pop`/`front`: `O(1)`.
 
-## InDepths
+## Memory
+- `vector`: contiguous memory; growth can reallocate and move elements.
+- `map`/`set`: node allocations with pointer overhead.
+- `queue`: adapter over underlying container (commonly `deque`).
 
-- `vector` is the default container in C++ because it is cache-friendly and simple.
-- `map` is ordered by key; if key order does not matter and lookup speed matters, later compare with `unordered_map`.
-- Container choice is about required behavior first (ordering, uniqueness, FIFO), then performance tuning.
+## Use When
+- `vector` as default sequence container.
+- `map`/`set` when sorted order or range queries matter.
+- `queue` for strict FIFO workflows.
+
+## Avoid When
+- Using ordered containers without ordering requirements.
+- Holding invalidated iterators after `vector` reallocation.
 

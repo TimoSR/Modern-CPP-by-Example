@@ -1,9 +1,15 @@
 # Folder: 09_constness
 
-All commands below are run from project root:
-C:\Users\timot\code\2026\Codex-Test\LearningCPP\cpp_quickstart_cheatsheet
+## Focus
+- Constness.
+- Example-first learning with runnable code and tests.
 
-## Run Entire Package
+## Contents
+- 01_const_usage_tradeoffs
+
+## Quick Run
 ```powershell
-.\\run_all_tests.ps1
+.\run_all_tests.ps1
+.\run_file.ps1 -File '09_constness\01_const_usage_tradeoffs\const_usage_tradeoffs.test.cpp' -Std c++17
 ```
+

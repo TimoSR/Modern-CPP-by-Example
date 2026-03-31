@@ -1,25 +1,32 @@
-# Pattern: Values + Output
+# Values and Output
 
-Core pattern:
+## Summary
+- Defines local values and writes formatted text to output streams.
 
+## Syntax
 ```cpp
-Type name = value;
-cout << "Label: " << name << "\n";
+Type variableName = value;
+cout << "Label: " << variableName << "\n";
 ```
 
-Use this constantly while learning:
-- create value
-- print value
-- transform value with a function
-- print result
+## Operations
+- Initialize variable from literal or expression.
+- Stream values with `<<`.
+- End line with `"\n"` (no forced flush) or `std::endl` (flushes).
 
-Why this matters:
-- you see types and data flow immediately
-- you get fast feedback from the console
+## Complexity
+- Primitive assignment: `O(1)`.
+- Stream output: `O(N)` by emitted character count.
 
-## InDepths
+## Memory
+- Local primitives: typically stack.
+- `string`: owns character storage; may allocate heap memory.
 
-- `cout` is buffered output. If output appears late in long-running apps, flush with `std::endl` (flushes) or explicit `std::flush`.
-- Prefer small pure functions (`input -> output`) for early learning because they are easy to test and reuse.
-- If a value has a clear meaning (price, count, age), keep variable names domain-specific to avoid logic bugs.
+## Use When
+- You need low-friction diagnostics or CLI output.
+- You want explicit control over output order.
+
+## Avoid When
+- High-frequency logging in hot paths without buffering strategy.
+- You need structured logs (JSON/fields) but only print raw text.
 

@@ -1,9 +1,15 @@
 # Folder: 11_attributes
 
-All commands below are run from project root:
-C:\Users\timot\code\2026\Codex-Test\LearningCPP\cpp_quickstart_cheatsheet
+## Focus
+- Attributes.
+- Example-first learning with runnable code and tests.
 
-## Run Entire Package
+## Contents
+- 01_attributes_basics
+
+## Quick Run
 ```powershell
-.\\run_all_tests.ps1
+.\run_all_tests.ps1
+.\run_file.ps1 -File '11_attributes\01_attributes_basics\attributes_basics.test.cpp' -Std c++17
 ```
+

@@ -1,9 +1,16 @@
 # Folder: 12_object_creation_and_ownership
 
-All commands below are run from project root:
-C:\Users\timot\code\2026\Codex-Test\LearningCPP\cpp_quickstart_cheatsheet
+## Focus
+- Object creation and ownership.
+- Example-first learning with runnable code and tests.
 
-## Run Entire Package
+## Contents
+- 01_creation_styles
+- 02_smart_pointers_docs
+
+## Quick Run
 ```powershell
-.\\run_all_tests.ps1
+.\run_all_tests.ps1
+.\run_file.ps1 -File '12_object_creation_and_ownership\01_creation_styles\object_creation_styles.test.cpp' -Std c++17
 ```
+

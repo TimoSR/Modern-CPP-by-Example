@@ -1,14 +1,17 @@
 # Folder: 23_serialization_hashing_and_guid
 
-All commands below are run from project root:  
-`C:\Users\timot\code\2026\Codex-Test\LearningCPP\cpp_quickstart_cheatsheet`
+## Focus
+- Serialization hashing and guid.
+- Example-first learning with runnable code and tests.
 
-## Subfolders
+## Contents
 - 01_serialization_basics
 - 02_hashing_basics
 - 03_guid_basics
 
-## Run Entire Package
+## Quick Run
 ```powershell
 .\run_all_tests.ps1
+.\run_file.ps1 -File '23_serialization_hashing_and_guid\01_serialization_basics\serialization_basics.test.cpp' -Std c++17
 ```
+

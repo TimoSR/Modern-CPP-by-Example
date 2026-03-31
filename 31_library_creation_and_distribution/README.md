@@ -1,18 +1,17 @@
 # Folder: 31_library_creation_and_distribution
 
-This section is documentation-only.
+## Focus
+- Practical release/distribution standards for real teams.
+- Docs-only chapter (no code in this section).
 
-It is a practical release chapter for real library distribution modes.
+## Contents
+- Docs-only section.
 
-## Files
-- `library_distribution_indepth_guide.md`
+## Reading
+- library_distribution_indepth_guide.md
 
-## Goal
-Use one chapter to decide and execute release mode end-to-end:
-- source release
-- header-only release
-- static library release
-- shared library release
-- binary SDK release (hide implementation)
-- package-manager release (vcpkg/conan)
-- open-source vs internal company release flow
+## Quick Run
+```powershell
+.\run_all_tests.ps1 # runs the rest of the package
+```
+

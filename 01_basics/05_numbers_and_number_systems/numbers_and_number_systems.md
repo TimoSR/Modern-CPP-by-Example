@@ -1,29 +1,38 @@
-# Pattern: Numeric Types and Number Systems
+# Numeric Types and Number Systems
 
-Common numeric types in beginner C++:
-- `int` for normal whole numbers
-- `long long` for bigger whole numbers
-- `double` for decimal values
+## Summary
+- Select numeric types by range and precision, and literal format by readability/context.
 
-Number literal systems:
-
+## Syntax
 ```cpp
-42       // decimal
-0x2A     // hexadecimal
-052      // octal
-0b101010 // binary
+int count = 42;
+long long total = 9000000000;
+double ratio = 0.75;
+
+0x2A;     // hexadecimal
+052;      // octal
+0b101010; // binary
 ```
 
-They can represent the same value in different notation.
+## Operations
+- Constant-time arithmetic for primitive numeric types.
+- Convert between text and numeric values when needed.
 
-Practical rule:
-- use `double` for fractional math
-- use `long long` when `int` could overflow
-- compare floating values with epsilon, not `==`
+## Complexity
+- Arithmetic operations: `O(1)`.
+- Parse/format from text: `O(N)` by text length.
 
-## InDepths
+## Memory and Representation
+- Local numeric objects are typically stack-allocated.
+- Typical sizes (platform-dependent): `int` 4 bytes, `long long` 8 bytes, `double` 8 bytes.
+- `double` is binary floating-point; some decimal values are non-exact.
 
-- `double` is binary floating point. Decimal-looking values can have tiny representation differences, so epsilon comparisons are standard.
-- Literal systems (`0x`, `0`, `0b`) are the same value with different notation; use hex/binary when working with flags/bytes.
-- `long long` gives larger range than `int`, but still bounded. For extreme ranges use fixed-width types like `int64_t`.
+## Use When
+- `int` for default counters and small ranges.
+- `long long` for larger integer ranges.
+- Fixed-width integers for protocol/file schema stability.
+
+## Avoid When
+- Floating-point equality checks use exact `==` in numeric logic.
+- Integer ranges are assumed without overflow analysis.
 

@@ -1,9 +1,16 @@
 # Folder: 10_preprocessor_and_platforms
 
-All commands below are run from project root:
-C:\Users\timot\code\2026\Codex-Test\LearningCPP\cpp_quickstart_cheatsheet
+## Focus
+- Preprocessor and platforms.
+- Example-first learning with runnable code and tests.
 
-## Run Entire Package
+## Contents
+- 01_define_usage
+- 02_platform_switches
+
+## Quick Run
 ```powershell
-.\\run_all_tests.ps1
+.\run_all_tests.ps1
+.\run_file.ps1 -File '10_preprocessor_and_platforms\01_define_usage\define_usage.test.cpp' -Std c++17
 ```
+

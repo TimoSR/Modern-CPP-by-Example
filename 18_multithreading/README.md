@@ -1,12 +1,15 @@
 # Folder: 18_multithreading
 
-All commands below are run from project root:
-C:\Users\timot\code\2026\Codex-Test\LearningCPP\cpp_quickstart_cheatsheet
+## Focus
+- Multithreading.
+- Example-first learning with runnable code and tests.
 
-## Subfolders
+## Contents
 - 01_threading_basics
 
-## Run Entire Package
+## Quick Run
 ```powershell
 .\run_all_tests.ps1
+.\run_file.ps1 -File '18_multithreading\01_threading_basics\threading_basics.test.cpp' -Std c++17
 ```
+

@@ -1,12 +1,15 @@
 # Folder: 28_single_threaded_local_server
 
-All commands below are run from project root:  
-`C:\Users\timot\code\2026\Codex-Test\LearningCPP\cpp_quickstart_cheatsheet`
+## Focus
+- Single threaded local server.
+- Example-first learning with runnable code and tests.
 
-## Subfolders
+## Contents
 - 01_minimal_http_server
 
-## Run Entire Package
+## Quick Run
 ```powershell
 .\run_all_tests.ps1
+.\run_file.ps1 -File '28_single_threaded_local_server\01_minimal_http_server\minimal_http_server.test.cpp' -Std c++17
 ```
+

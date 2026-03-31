@@ -1,12 +1,15 @@
 # Folder: 19_async_programming
 
-All commands below are run from project root:
-C:\Users\timot\code\2026\Codex-Test\LearningCPP\cpp_quickstart_cheatsheet
+## Focus
+- Async programming.
+- Example-first learning with runnable code and tests.
 
-## Subfolders
+## Contents
 - 01_async_futures
 
-## Run Entire Package
+## Quick Run
 ```powershell
 .\run_all_tests.ps1
+.\run_file.ps1 -File '19_async_programming\01_async_futures\async_futures.test.cpp' -Std c++17
 ```
+

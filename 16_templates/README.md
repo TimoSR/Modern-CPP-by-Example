@@ -1,13 +1,16 @@
 # Folder: 16_templates
 
-All commands below are run from project root:
-C:\Users\timot\code\2026\Codex-Test\LearningCPP\cpp_quickstart_cheatsheet
+## Focus
+- Templates.
+- Example-first learning with runnable code and tests.
 
-## Subfolders
+## Contents
 - 01_function_templates
 - 02_class_templates
 
-## Run Entire Package
+## Quick Run
 ```powershell
 .\run_all_tests.ps1
+.\run_file.ps1 -File '16_templates\01_function_templates\function_templates.test.cpp' -Std c++17
 ```
+

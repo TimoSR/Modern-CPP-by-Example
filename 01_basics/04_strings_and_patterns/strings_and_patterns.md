@@ -1,22 +1,33 @@
-# Pattern: Strings, Templates, and Replacements
+# Strings, Templates, and Replacements
 
-Useful starter string patterns:
+## Summary
+- Builds, transforms, and renders text with explicit ownership and replacement rules.
 
+## Syntax
 ```cpp
-"A" + ", " + "B"            // build "A, B"
-replaceAll(text, "A", "X")   // pattern replace
-renderTemplate("Hi {name}")    // placeholder template
+"A" + ", " + "B"
+replaceAll(text, "A", "X")
+renderTemplate("Hi {name}")
 ```
 
-Common tasks covered:
-- Build CSV-like output (`"A, B"`)
-- Replace repeated patterns
-- Fill template placeholders (`{name}`, `{product}`)
-- Split comma-separated text into list values
+## Operations
+- Concatenate fragments.
+- Replace tokens/substrings.
+- Render template placeholders with provided values.
 
-## InDepths
+## Complexity
+- Single scan/replace: usually `O(N)`.
+- Repeated full-string replace loops: up to `O(N * replacements)`.
 
-- Template replacement is easier to reason about when you treat it as: find token -> replace token -> continue scanning.
-- For user-facing templates, define a fixed token contract (`{name}`, `{product}`) and validate missing tokens early.
-- For heavy text workloads, avoid repeated full-string copies; use builders/streams or pre-sized buffers.
+## Memory
+- `string` owns mutable storage and may reallocate on growth.
+- `string_view` does not own memory; lifetime must outlive the view.
+
+## Use When
+- Output format is textual and token-driven.
+- Placeholder contract is fixed and validated.
+
+## Avoid When
+- Unescaped user values are injected into HTML/SQL/commands.
+- Hot loops build large strings via repeated `+` without reserve/buffer strategy.
 

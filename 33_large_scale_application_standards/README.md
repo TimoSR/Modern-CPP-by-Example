@@ -1,19 +1,20 @@
 # Folder: 33_large_scale_application_standards
 
-All commands below are run from project root:
-`C:\Users\timot\code\2026\Codex-Test\LearningCPP\cpp_quickstart_cheatsheet`
+## Focus
+- Standards used in large C++ codebases.
+- Includes Unreal-style naming (`A`, `U`, `I`, `F`, `E`, `T`) plus architecture guardrails.
 
-## Subfolders
+## Contents
 - 01_unreal_style_prefix_conventions
 - 02_module_boundaries_and_ownership
 - 03_convention_checks_and_architecture_guardrails
 
-## InDepth
-- `large_scale_standards_indepth.md`
+## Reading
+- large_scale_standards_indepth.md
 
-## Run Section Tests
+## Quick Run
 ```powershell
+.\run_all_tests.ps1
 .\run_file.ps1 -File '33_large_scale_application_standards\01_unreal_style_prefix_conventions\unreal_style_prefix_conventions.test.cpp' -Std c++17
-.\run_file.ps1 -File '33_large_scale_application_standards\02_module_boundaries_and_ownership\module_boundaries_and_ownership.test.cpp' -Std c++17
-.\run_file.ps1 -File '33_large_scale_application_standards\03_convention_checks_and_architecture_guardrails\convention_checks_and_architecture_guardrails.test.cpp' -Std c++17
 ```
+

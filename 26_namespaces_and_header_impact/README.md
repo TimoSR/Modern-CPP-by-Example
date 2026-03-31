@@ -1,14 +1,17 @@
 # Folder: 26_namespaces_and_header_impact
 
-All commands below are run from project root:  
-`C:\Users\timot\code\2026\Codex-Test\LearningCPP\cpp_quickstart_cheatsheet`
+## Focus
+- Namespaces and header impact.
+- Example-first learning with runnable code and tests.
 
-## Subfolders
+## Contents
 - 01_namespace_basics
 - 02_namespaces_in_headers_vs_source
 - 03_namespace_aliases_and_layout
 
-## Run Entire Package
+## Quick Run
 ```powershell
 .\run_all_tests.ps1
+.\run_file.ps1 -File '26_namespaces_and_header_impact\01_namespace_basics\namespace_basics.test.cpp' -Std c++17
 ```
+

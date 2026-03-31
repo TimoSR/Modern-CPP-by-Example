@@ -1,26 +1,18 @@
 # Folder: 02_control_flow
 
-All commands below are run from project root:
-C:\Users\timot\code\2026\Codex-Test\LearningCPP\cpp_quickstart_cheatsheet
+## Focus
+- Control flow.
+- Example-first learning with runnable code and tests.
 
-## Run Concept Files
+## Contents
+- Docs-only section.
 
-### conditions_and_loops.cpp
-```powershell
-.\\run_file.ps1 -File '02_control_flow\\conditions_and_loops.cpp' -Std c++17 -Demo
-```
-
-## Run Test Files
-
-### conditions_and_loops.test.cpp
-```powershell
-.\\run_file.ps1 -File '02_control_flow\\conditions_and_loops.test.cpp' -Std c++17
-```
-
-## Notes
+## Reading
 - conditions_and_loops.md
 
-## Run Entire Package
+## Quick Run
 ```powershell
-.\\run_all_tests.ps1
+.\run_all_tests.ps1
+.\run_file.ps1 -File '02_control_flow\conditions_and_loops.test.cpp' -Std c++17
 ```
+
