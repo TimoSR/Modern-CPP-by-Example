@@ -1,8 +1,3 @@
-# Folder: .
-
-All commands below are run from project root:
-C:\Users\timot\code\2026\Codex-Test\LearningCPP\cpp_quickstart_cheatsheet
-
 ## Alternative References (And Why This Repo Exists)
 
 This repository is an example-first, pattern-based learning path for people who want to start writing C++ quickly.
