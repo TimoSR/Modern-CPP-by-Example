@@ -50,7 +50,7 @@ Production-style C++ usually avoids global `using namespace std;` in source file
 
 ## Important Note (Headers, Header / Source Split and Header Only)
 
-Section 14 (`14_code_organization_approaches`) is about **development structure standards**, not just syntax.
+Section 06 (`06_code_organization_approaches`) is about **development structure standards**, not just syntax.
 
 - `single-file` style is best for learning, tiny experiments, and fast iteration.
 - `header + source split` is the normal standard for medium/large production codebases.
@@ -73,3 +73,4 @@ When a header is part of a public API, changing it can break consumers.
 - prefer stable interfaces and evolve implementations behind them
 
 This matters more as soon as your code is reused by other modules, teams, or external users.
+

@@ -8,7 +8,7 @@ $ErrorActionPreference = "Stop"
 $scriptRoot = Split-Path -Parent $MyInvocation.MyCommand.Path
 & (Join-Path $scriptRoot 'install_dependencies.ps1') -Profile core -AutoInstall
 $compiler = "C:\Program Files\LLVM\bin\clang++.exe"
-$moduleDir = Join-Path $scriptRoot "14_code_organization_approaches\04_cpp20_modules"
+$moduleDir = Join-Path $scriptRoot "06_code_organization_approaches\04_cpp20_modules"
 
 $modulePcm = Join-Path $moduleDir "bank_account_module.pcm"
 $moduleObj = Join-Path $moduleDir "bank_account_module.obj"
@@ -37,3 +37,4 @@ if ($Mode -eq "demo") {
     if ($LASTEXITCODE -ne 0) { throw "Module test link failed" }
     & $exe
 }
+
