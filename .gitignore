@@ -1,0 +1,41 @@
+# Local build/cache folders
+.build/
+.cache/
+
+# Generic C/C++ build artifacts
+*.o
+*.obj
+*.lo
+*.la
+*.a
+*.lib
+*.dll
+*.so
+*.dylib
+*.exe
+*.out
+*.exp
+*.pdb
+*.ilk
+
+# C++20 modules / compiler module outputs
+*.pcm
+*.ifc
+*.mod
+
+# Common CMake/Ninja outputs
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+compile_commands.json
+build.ninja
+.ninja_deps
+.ninja_log
+
+# Visual Studio local build folders
+.vs/
+x64/
+x86/
+Debug/
+Release/
+
