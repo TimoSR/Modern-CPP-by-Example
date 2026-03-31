@@ -14,21 +14,13 @@ If you found this while searching for C++ docs, beginner material, books, or ref
 .\\run_all_tests.ps1
 ```
 
-## Install / Check Dependencies
-Core (used by current run/test scripts):
-```powershell
-.\install_dependencies.ps1 -Profile core
-```
+## Dependency Setup
 
-Graphics prep (for future DirectX/Vulkan/wgpu/OpenGL sections):
-```powershell
-.\install_dependencies.ps1 -Profile graphics
-```
+No manual setup command is required for normal use.
 
-Auto-install missing packages with winget:
-```powershell
-.\install_dependencies.ps1 -Profile graphics -AutoInstall
-```
+- `run_all_tests.ps1`, `run_file.ps1`, `run_demo.ps1`, and `run_module_file.ps1` auto-check and auto-install core dependencies on first run.
+- If a dependency is missing, the scripts use `winget` automatically.
+- Graphics and container tooling are still optional and only needed for those specific sections.
 
 ## Run DB Container Integration Checks
 ```powershell

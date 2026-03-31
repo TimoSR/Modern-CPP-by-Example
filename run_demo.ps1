@@ -6,7 +6,7 @@ param(
 $ErrorActionPreference = "Stop"
 
 $scriptRoot = Split-Path -Parent $MyInvocation.MyCommand.Path
-& (Join-Path $scriptRoot 'install_dependencies.ps1') -Profile core
+& (Join-Path $scriptRoot 'install_dependencies.ps1') -Profile core -AutoInstall
 
 function Get-CppCompiler {
     $gxx = Get-Command g++.exe -ErrorAction SilentlyContinue

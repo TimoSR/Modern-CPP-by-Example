@@ -8,7 +8,7 @@ param(
 
 $ErrorActionPreference = "Stop"
 $scriptRoot = Split-Path -Parent $MyInvocation.MyCommand.Path
-& (Join-Path $scriptRoot 'install_dependencies.ps1') -Profile core
+& (Join-Path $scriptRoot 'install_dependencies.ps1') -Profile core -AutoInstall
 $compiler = "C:\Program Files\LLVM\bin\clang++.exe"
 
 $fullFile = Join-Path $scriptRoot $File
