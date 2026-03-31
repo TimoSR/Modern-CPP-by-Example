@@ -1,0 +1,11 @@
+{
+  "C_Cpp.intelliSenseEngine": "Disabled",
+  "C_Cpp.errorSquiggles": "Disabled",
+  "files.associations": {
+    "*.ixx": "cpp",
+    "*.md": "markdown"
+  },
+  "clangd.arguments": [
+    "--background-index"
+  ]
+}
